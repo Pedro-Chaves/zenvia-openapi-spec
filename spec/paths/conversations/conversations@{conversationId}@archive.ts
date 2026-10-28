@@ -1,5 +1,6 @@
 import { PathItemObject, OperationObject, ResponsesObject, ResponseObject } from 'openapi3-ts';
 import { ref as archiveRequestRef } from '../../components/schemas/conversations/archive-request';
+import { ref as conversationSchemaRef } from '../../components/schemas/conversations/conversation';
 import { ref as conversationId } from '../../components/parameters/conversations/conversationId';
 import { ref as errorResponseRef } from '../../components/responses/error';
 
@@ -19,6 +20,13 @@ const post: OperationObject = {
   responses: {
     200: {
       description: 'Conversation archived',
+      content: {
+        'application/json': {
+          schema: {
+            $ref: conversationSchemaRef,
+          },
+        },
+      },
     } as ResponseObject,
     default: {
       $ref: errorResponseRef,
